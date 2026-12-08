@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d90429">
+<title>AdPulse | Brand Spotter</title>
+
+<style>
+:root{
+  --red:#d90429;
+  --darkred:#a30220;
+  --white:#fff;
+  --black:#1b1b1f;
+  --muted:#777;
+  --green:#16a34a;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--red);
+  color:var(--white);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+header{
+  text-align:center;
+  padding:23px 15px 16px;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.logo span{color:#fff}
+
+.subtitle{
+  font-size:12px;
+  opacity:.85;
+  margin-top:5px;
+  letter-spacing:1px;
+}
+
+main{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  padding:10px 13px 25px;
+}
+
+.card{
+  width:100%;
+  max-width:460px;
+  background:#fff;
+  color:var(--black);
+  border-radius:22px;
+  padding:17px;
+  align-self:flex-start;
+  box-shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+  font-size:13px;
+  color:#666;
+}
+
+.flame{
+  background:var(--red);
+  color:#fff;
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:15px;
+  font-weight:850;
+  box-shadow:0 3px 0 #a30220;
+}
+
+.reward{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff0f2;
+  border:1px solid #ffd4dc;
+  border-radius:12px;
+  padding:11px 13px;
+  margin-bottom:13px;
+}
+
+.reward small{
+  color:#777;
+  font-size:12px;
+}
+
+.reward strong{
+  color:var(--red);
+  font-size:17px;
+}
+
+.bar{
+  height:7px;
+  background:#f1d5da;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+
+.bar div{
+  height:100%;
+  background:var(--red);
+  transition:width .3s;
+}
+
+.image-title{
+  font-size:13px;
+  font-weight:750;
+  margin-bottom:9px;
+  color:#555;
+}
+
+.image-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  margin:auto;
+  border-radius:15px;
+  overflow:hidden;
+  background:#f3f3f3;
+  border:1px solid #eee;
+}
+
+.image-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.image-label{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  background:rgba(0,0,0,.65);
+  color:white;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:800;
+}
+
+.question{
+  font-size:18px;
+  font-weight:800;
+  line-height:1.4;
+  margin:20px 0 12px;
+}
+
+.opt{
+  display:block;
+  width:100%;
+  text-align:left;
+  margin-top:9px;
+  padding:14px;
+  font-size:15px;
+  border:1.5px solid #e2e2e2;
+  border-radius:11px;
+  background:#fff;
+  color:#242424;
+  font-weight:700;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.opt:active{transform:scale(.985)}
+
+.opt.bad{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+  animation:shake .3s;
+}
+
+.opt.good{
+  background:var(--green);
+  border-color:var(--green);
+  color:#fff;
+}
+
+.opt:disabled{
+  cursor:not-allowed;
+  opacity:.85;
+}
+
+.feedback{
+  min-height:25px;
+  text-align:center;
+  margin-top:12px;
+  font-size:13px;
+  font-weight:750;
+  color:var(--red);
+}
+
+.done{
+  text-align:center;
+  padding:28px 8px;
+  color:var(--black);
+}
+
+.done .trophy{
+  font-size:66px;
+  margin-bottom:10px;
+}
+
+.done h2{
+  font-size:25px;
+  color:var(--red);
+  margin:5px 0;
+}
+
+.done p{
+  font-size:14px;
+  color:#666;
+  line-height:1.6;
+}
+
+.final-flame{
+  background:#fff0f2;
+  border-radius:15px;
+  padding:18px;
+  margin:20px 0;
+}
+
+.final-flame strong{
+  display:block;
+  font-size:34px;
+  color:var(--red);
+}
+
+.final-flame small{color:#666}
+
+.close-btn{
+  width:100%;
+  border:0;
+  padding:16px;
+  background:var(--red);
+  color:#fff;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.close-btn:active{background:var(--darkred)}
+
+.done-note{
+  font-size:12px!important;
+  margin-top:14px;
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  font-size:11px;
+  opacity:.85;
+  letter-spacing:.5px;
+}
+
+canvas.confetti{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:20;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  75%{transform:translateX(6px)}
+}
+
+@keyframes bump{
+  50%{transform:scale(1.17)}
+}
+
+.flame.bump{animation:bump .3s}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AD<span>PULSE</span></div>
+  <div class="subtitle">BRAND SPOTTER TASK</div>
+</header>
+
+<main>
+  <div class="card" id="app"></div>
+</main>
+
+<footer>
+  ADPULSE • DAILY BRAND RECOGNITION TASK
+</footer>
+
+<script>
+
+/* ================= SETTINGS ================= */
+
+const NO_MORE = "No more tasks for today";
+
+const TOTAL_TASKS = 10;
+const REWARD = 50;
+const RESET_TIME = 24 * 60 * 60 * 1000;
+
+const STORAGE_KEY = "adpulse_image_brandspotter_v1";
+const START_KEY = "adpulse_image_brandspotter_start_v1";
+
+const app = document.getElementById("app");
+
+/* ================= TEN REAL IMAGE TASKS ================= */
+
+/*
+  These are real brand campaign/product photographs.
+  The images are loaded from their original image sources.
+*/
+
+const TASKS = [
+
+{
+  brand:"MassMutual",
+  wrong:["Prudential","MetLife","AIG"],
+  image:"https://s3.consumersadvocate.org/prd/image/image/30074/large_5d96a520-8e55-41de-879b-d4b090e1e35b.webp"
+},
+
+{
+  brand:"Spotify",
+  wrong:["Apple Music","YouTube Music","Deezer"],
+  image:"https://images.squarespace-cdn.com/content/v1/63cf11b5b32bc204abcfda46/f32e565a-be01-42a8-a0eb-b651b3724cca/Spotify%2BAd%2BStudio%2B%282%29.jpg?format=2500w"
+},
+
+{
+  brand:"HSBC",
+  wrong:["Citibank","Standard Chartered","Barclays"],
+  image:"https://marketingmagazine.com.my/wp-content/uploads/2022/08/hsbc-futureverse-wundermann-thompson-meta-ad-lib-marketing-asia.jpeg"
+},
+
+{
+  brand:"CeraVe",
+  wrong:["Cetaphil","Neutrogena","La Roche-Posay"],
+  image:"https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/beddf9132713379.61aee019e2250.png"
+},
+
+{
+  brand:"Gogoro",
+  wrong:["NIU","Vespa","Segway"],
+  image:"https://promotion.gogoro.com/storage/202309/652dslbgrmhdx80d2685ny6h9i2m"
+},
+
+{
+  brand:"Uber",
+  wrong:["Bolt","Lyft","Grab"],
+  image:"https://images.squarespace-cdn.com/content/v1/52593244e4b0e9bbe4c579d5/1460909564641-23G8BOGXYXJXEET50VGN/image-asset.jpeg"
+},
+
+{
+  brand:"RHB Bank",
+  wrong:["Maybank","CIMB","Public Bank"],
+  image:"https://www.campaignasia.com/media/mediafields/ArticleImage/acf5a371.png"
+},
+
+{
+  brand:"KFC",
+  wrong:["Burger King","Popeyes","Wendy's"],
+  image:"https://mir-s3-cdn-cf.behance.net/project_modules/1400/d21cc2162769947.63dad068f2859.jpg"
+},
+
+{
+  brand:"Volvo",
+  wrong:["Audi","Mercedes-Benz","Lexus"],
+  image:"https://images.squarespace-cdn.com/content/v1/5d1f30411f7682000138f159/1597659003235-A56ZVP00ENTMJZWUUR04/Swedish%2Bphotographer%2BPatrik%2BJohall%2Band%2Bhis%2Bcampaign%2Bfor%2Bthe%2BVolvo%2BXC90"
+},
+
+{
+  brand:"The North Face",
+  wrong:["Patagonia","Columbia","Arc'teryx"],
+  image:"https://images.squarespace-cdn.com/content/v1/56d6b9a460b5e916f58010d9/1643831424103-5NA7CB0A9VNUCJ52WFZX/EE2019-11-22_002%2Bcopy.jpg"
+}
+
+];
+
+/* ================= STATE ================= */
+
+let idx = 0;
+let finishing = false;
+
+function readStorage(){
+
+  try{
+
+    const started = Number(localStorage.getItem(START_KEY));
+    const saved = Number(localStorage.getItem(STORAGE_KEY));
+
+    if(!started || !Number.isFinite(started)){
+      idx = 0;
+      localStorage.setItem(START_KEY,String(Date.now()));
+      localStorage.setItem(STORAGE_KEY,"0");
+      return;
+    }
+
+    if(Date.now()-started >= RESET_TIME){
+
+      idx=0;
+
+      localStorage.setItem(START_KEY,String(Date.now()));
+      localStorage.setItem(STORAGE_KEY,"0");
+
+      return;
+    }
+
+    idx = Math.max(0,Math.min(TOTAL_TASKS,
+      Number.isFinite(saved)?saved:0));
+
+  }catch(e){
+
+    idx=0;
+  }
+}
+
+function save(){
+
+  try{
+    localStorage.setItem(STORAGE_KEY,String(idx));
+  }catch(e){}
+}
+
+const flames=()=>idx*REWARD;
+
+function shuffle(a){
+
+  return a
+    .map(v=>[Math.random(),v])
+    .sort((x,y)=>x[0]-y[0])
+    .map(p=>p[1]);
+}
+
+/* ================= CONFETTI ================= */
+
+function confetti(){
+
+  const c=document.createElement("canvas");
+  c.className="confetti";
+  c.width=innerWidth;
+  c.height=innerHeight;
+
+  document.body.appendChild(c);
+
+  const g=c.getContext("2d");
+
+  const colors=[
+    "#d90429","#ffffff","#ffb703",
+    "#16a34a","#3b82f6","#f472b6"
+  ];
+
+  const particles=Array.from({length:120},()=>({
+    x:c.width/2,
+    y:c.height*.35,
+    vx:(Math.random()-.5)*17,
+    vy:-Math.random()*15-4,
+    s:Math.random()*8+4,
+    r:Math.random()*6,
+    vr:(Math.random()-.5)*.4,
+    col:colors[Math.floor(Math.random()*colors.length)]
+  }));
+
+  const start=performance.now();
+
+  (function frame(now){
+
+    const elapsed=now-start;
+
+    g.clearRect(0,0,c.width,c.height);
+
+    particles.forEach(p=>{
+
+      p.vy+=.32;
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.r+=p.vr;
+
+      g.save();
+      g.translate(p.x,p.y);
+      g.rotate(p.r);
+
+      g.globalAlpha=Math.max(0,1-elapsed/2500);
+      g.fillStyle=p.col;
+      g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+
+      g.restore();
+    });
+
+    if(elapsed<2500){
+      requestAnimationFrame(frame);
+    }else{
+      c.remove();
+    }
+
+  })(start);
+}
+
+/* ================= SOUND ================= */
+
+function completionJingle(){
+
+  try{
+
+    const AC=window.AudioContext||window.webkitAudioContext;
+    const ac=new AC();
+
+    const notes=[
+      [523.25,.18],
+      [659.25,.18],
+      [783.99,.18],
+      [1046.5,.45]
+    ];
+
+    notes.forEach((n,i)=>{
+
+      const o=ac.createOscillator();
+      const g=ac.createGain();
+
+      o.type="sine";
+      o.frequency.value=n[0];
+
+      g.gain.setValueAtTime(.001,ac.currentTime+i*.2);
+      g.gain.exponentialRampToValueAtTime(.13,ac.currentTime+i*.2+.04);
+      g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.2+n[1]);
+
+      o.connect(g);
+      g.connect(ac.destination);
+
+      o.start(ac.currentTime+i*.2);
+      o.stop(ac.currentTime+i*.2+n[1]);
+    });
+
+    setTimeout(()=>ac.close(),1600);
+
+  }catch(e){}
+}
+
+function wrongVibration(){
+
+  try{
+    if(navigator.vibrate){
+      navigator.vibrate([100,50,100]);
+    }
+  }catch(e){}
+}
+
+/* ================= 24 HOUR COUNTDOWN ================= */
+
+function getRemaining(){
+
+  const started=Number(localStorage.getItem(START_KEY))||Date.now();
+
+  return Math.max(0,RESET_TIME-(Date.now()-started));
+}
+
+function formatTime(ms){
+
+  const total=Math.floor(ms/1000);
+
+  const hours=Math.floor(total/3600);
+  const minutes=Math.floor((total%3600)/60);
+  const seconds=total%60;
+
+  return [
+    String(hours).padStart(2,"0"),
+    String(minutes).padStart(2,"0"),
+    String(seconds).padStart(2,"0")
+  ].join(":");
+}
+
+/* ================= COMPLETION SCREEN ================= */
+
+function finishTasks(){
+
+  if(finishing)return;
+
+  finishing=true;
+
+  confetti();
+  completionJingle();
+
+  app.innerHTML=`
+    <div class="done">
+
+      <div class="trophy">🏆</div>
+
+      <h2>REWARD ACCOMPLISHED!</h2>
+
+      <p>
+        Excellent work! You have successfully
+        completed all your Brand Spotter tasks.
+      </p>
+
+      <div class="final-flame">
+        <strong>🔥 ${flames()}</strong>
+        <small>Total Flames Earned</small>
+      </div>
+
+      <h3 style="color:#d90429;font-size:20px">
+        ${NO_MORE}
+      </h3>
+
+      <p>
+        You have completed all 10 available
+        Brand Spotter questions.
+      </p>
+
+      <div class="reward">
+        <small>Next round available in</small>
+        <strong id="countdown">24:00:00</strong>
+      </div>
+
+      <button class="close-btn" id="closePage">
+        CLOSE PAGE & CHECK BALANCE
+      </button>
+
+      <p class="done-note">
+        Return to AdPulse and check your wallet balance.
+      </p>
+
+    </div>
+  `;
+
+  const countdown=document.getElementById("countdown");
+
+  function updateCountdown(){
+
+    const remaining=getRemaining();
+
+    if(countdown){
+      countdown.textContent=formatTime(remaining);
+    }
+
+    if(remaining<=0){
+      location.reload();
+    }
+  }
+
+  updateCountdown();
+
+  const timer=setInterval(()=>{
+
+    updateCountdown();
+
+    if(getRemaining()<=0){
+      clearInterval(timer);
+    }
+
+  },1000);
+
+  document.getElementById("closePage").onclick=()=>{
+
+    window.close();
+
+    setTimeout(()=>{
+      const b=document.getElementById("closePage");
+
+      if(b){
+        b.textContent="YOU CAN NOW CLOSE THIS PAGE";
+      }
+    },300);
+  };
+}
+
+/* ================= RENDER TASKS ================= */
+
+function render(){
+
+  finishing=false;
+
+  if(idx>=TOTAL_TASKS){
+    finishTasks();
+    return;
+  }
+
+  const task=TASKS[idx];
+
+  app.innerHTML=`
+
+    <div class="top">
+      <span>Question ${idx+1} of ${TOTAL_TASKS}</span>
+      <span class="flame" id="flame">🔥 ${flames()}</span>
+    </div>
+
+    <div class="reward">
+      <small>Correct answer reward</small>
+      <strong>+50 🔥</strong>
+    </div>
+
+    <div class="bar">
+      <div style="width:${idx/TOTAL_TASKS*100}%"></div>
+    </div>
+
+    <div class="image-title">
+      IMAGE TASK ${idx+1}
+    </div>
+
+    <div class="image-frame">
+      <img
+        src="${task.image}"
+        alt="Brand identification challenge ${idx+1}"
+        draggable="false"
+        loading="eager"
+        referrerpolicy="no-referrer"
+        onerror="this.style.display='none';this.parentElement.style.background='#f3f3f3';this.parentElement.insertAdjacentHTML('beforeend','<div style=&quot;display:flex;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;color:#777;font-size:13px&quot;>Image unavailable. Please try again later.</div>')"
+      >
+      <div class="image-label">IDENTIFY THIS BRAND</div>
+    </div>
+
+    <h2 class="question">
+      Which brand is represented in this image?
+    </h2>
+
+    <div id="opts"></div>
+
+    <div class="feedback" id="feedback"></div>
+  `;
+
+  const optionsBox=document.getElementById("opts");
+
+  shuffle([task.brand,...task.wrong]).forEach(option=>{
+
+    const button=document.createElement("button");
+
+    button.className="opt";
+    button.textContent=option;
+
+    button.onclick=()=>pick(button,option===task.brand);
+
+    optionsBox.appendChild(button);
+  });
+}
+
+/* ================= ANSWER SYSTEM ================= */
+
+function pick(button,correct){
+
+  if(button.disabled)return;
+
+  const feedback=document.getElementById("feedback");
+
+  if(correct){
+
+    document.querySelectorAll(".opt").forEach(b=>{
+      b.disabled=true;
+    });
+
+    button.classList.add("good");
+
+    feedback.textContent="✓ CORRECT! +50 🔥";
+
+    const flame=document.getElementById("flame");
+
+    if(flame){
+
+      flame.textContent="🔥 "+(flames()+REWARD);
+      flame.classList.add("bump");
+    }
+
+    confetti();
+
+    setTimeout(()=>{
+
+      idx++;
+
+      save();
+
+      render();
+
+    },1300);
+
+  }else{
+
+    button.classList.add("bad");
+    button.disabled=true;
+
+    wrongVibration();
+
+    feedback.textContent="✕ Incorrect! Try another answer.";
+  }
+}
+
+/* ================= START ================= */
+
+readStorage();
+render();
+
+</script>
+</body>
+</html>
