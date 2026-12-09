@@ -2,814 +2,869 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d90429">
 <title>AdPulse | Brand Spotter</title>
 
 <style>
-:root{
-  --red:#d90429;
-  --darkred:#a30220;
-  --white:#fff;
-  --black:#1b1b1f;
-  --muted:#777;
-  --green:#16a34a;
+:root {
+  --red: #d90429;
+  --dark-red: #a80020;
+  --white: #ffffff;
+  --black: #171717;
+  --muted: #777777;
+  --light: #f5f5f5;
+  --green: #159947;
+  --border: #e8e8e8;
 }
 
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:var(--red);
-  color:var(--white);
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
-header{
-  text-align:center;
-  padding:23px 15px 16px;
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: var(--black);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.logo{
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:3px;
+.app {
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  margin: auto;
+  background: var(--white);
+  overflow: hidden;
 }
 
-.logo span{color:#fff}
-
-.subtitle{
-  font-size:12px;
-  opacity:.85;
-  margin-top:5px;
-  letter-spacing:1px;
+.header {
+  background: var(--red);
+  color: white;
+  padding: 23px 20px 25px;
+  border-radius: 0 0 24px 24px;
 }
 
-main{
-  flex:1;
-  display:flex;
-  justify-content:center;
-  padding:10px 13px 25px;
+.brand {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1px;
 }
 
-.card{
-  width:100%;
-  max-width:460px;
-  background:#fff;
-  color:var(--black);
-  border-radius:22px;
-  padding:17px;
-  align-self:flex-start;
-  box-shadow:0 12px 35px rgba(0,0,0,.2);
+.brand span {
+  color: #ffdce3;
 }
 
-.top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:13px;
-  font-size:13px;
-  color:#666;
+.header-subtitle {
+  font-size: 12px;
+  opacity: .9;
+  margin-top: 5px;
 }
 
-.flame{
-  background:var(--red);
-  color:#fff;
-  padding:8px 13px;
-  border-radius:20px;
-  font-size:15px;
-  font-weight:850;
-  box-shadow:0 3px 0 #a30220;
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.reward{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:#fff0f2;
-  border:1px solid #ffd4dc;
-  border-radius:12px;
-  padding:11px 13px;
-  margin-bottom:13px;
+.flames {
+  background: rgba(255,255,255,.17);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 30px;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
-.reward small{
-  color:#777;
-  font-size:12px;
+.content {
+  padding: 22px 18px 35px;
 }
 
-.reward strong{
-  color:var(--red);
-  font-size:17px;
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #666;
+  margin-bottom: 10px;
 }
 
-.bar{
-  height:7px;
-  background:#f1d5da;
-  border-radius:10px;
-  overflow:hidden;
-  margin-bottom:16px;
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: #eeeeee;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 23px;
 }
 
-.bar div{
-  height:100%;
-  background:var(--red);
-  transition:width .3s;
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--red);
+  border-radius: 20px;
+  transition: width .3s ease;
 }
 
-.image-title{
-  font-size:13px;
-  font-weight:750;
-  margin-bottom:9px;
-  color:#555;
+.question-heading {
+  text-align: center;
+  margin-bottom: 17px;
 }
 
-.image-frame{
-  position:relative;
-  width:100%;
-  aspect-ratio:4/3;
-  margin:auto;
-  border-radius:15px;
-  overflow:hidden;
-  background:#f3f3f3;
-  border:1px solid #eee;
+.question-heading h1 {
+  font-size: 22px;
+  margin: 0 0 7px;
+  font-weight: 900;
 }
 
-.image-frame img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
+.question-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
 }
 
-.image-label{
-  position:absolute;
-  bottom:10px;
-  left:10px;
-  background:rgba(0,0,0,.65);
-  color:white;
-  padding:6px 10px;
-  border-radius:20px;
-  font-size:10px;
-  letter-spacing:1px;
-  font-weight:800;
+.image-card {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto 22px;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
 }
 
-.question{
-  font-size:18px;
-  font-weight:800;
-  line-height:1.4;
-  margin:20px 0 12px;
+.image-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity .2s ease;
 }
 
-.opt{
-  display:block;
-  width:100%;
-  text-align:left;
-  margin-top:9px;
-  padding:14px;
-  font-size:15px;
-  border:1.5px solid #e2e2e2;
-  border-radius:11px;
-  background:#fff;
-  color:#242424;
-  font-weight:700;
-  cursor:pointer;
-  transition:.15s;
+.image-card img.loaded {
+  opacity: 1;
 }
 
-.opt:active{transform:scale(.985)}
-
-.opt.bad{
-  background:var(--red);
-  border-color:var(--red);
-  color:#fff;
-  animation:shake .3s;
+.image-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 12px;
+  background: #fafafa;
 }
 
-.opt.good{
-  background:var(--green);
-  border-color:var(--green);
-  color:#fff;
+.image-loading.hidden {
+  display: none;
 }
 
-.opt:disabled{
-  cursor:not-allowed;
-  opacity:.85;
+.image-error {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  color: #777;
+  font-size: 13px;
 }
 
-.feedback{
-  min-height:25px;
-  text-align:center;
-  margin-top:12px;
-  font-size:13px;
-  font-weight:750;
-  color:var(--red);
+.image-error.visible {
+  display: flex;
 }
 
-.done{
-  text-align:center;
-  padding:28px 8px;
-  color:var(--black);
+.image-error strong {
+  color: var(--red);
+  font-size: 15px;
 }
 
-.done .trophy{
-  font-size:66px;
-  margin-bottom:10px;
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
 }
 
-.done h2{
-  font-size:25px;
-  color:var(--red);
-  margin:5px 0;
+.option {
+  min-height: 58px;
+  border: 1.5px solid #e6e6e6;
+  border-radius: 13px;
+  background: white;
+  color: #222;
+  padding: 12px 9px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .15s ease;
 }
 
-.done p{
-  font-size:14px;
-  color:#666;
-  line-height:1.6;
+.option:active {
+  transform: scale(.98);
 }
 
-.final-flame{
-  background:#fff0f2;
-  border-radius:15px;
-  padding:18px;
-  margin:20px 0;
+.option.correct {
+  background: #e8f8ee;
+  border-color: var(--green);
+  color: #087b35;
 }
 
-.final-flame strong{
-  display:block;
-  font-size:34px;
-  color:var(--red);
+.option.wrong {
+  background: #fff0f2;
+  border-color: var(--red);
+  color: var(--red);
 }
 
-.final-flame small{color:#666}
-
-.close-btn{
-  width:100%;
-  border:0;
-  padding:16px;
-  background:var(--red);
-  color:#fff;
-  border-radius:12px;
-  font-size:15px;
-  font-weight:800;
-  cursor:pointer;
+.option:disabled {
+  cursor: not-allowed;
+  opacity: .8;
 }
 
-.close-btn:active{background:var(--darkred)}
-
-.done-note{
-  font-size:12px!important;
-  margin-top:14px;
+.feedback {
+  display: none;
+  margin-top: 17px;
+  border-radius: 13px;
+  padding: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
-footer{
-  text-align:center;
-  padding:15px;
-  font-size:11px;
-  opacity:.85;
-  letter-spacing:.5px;
+.feedback.show {
+  display: block;
 }
 
-canvas.confetti{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:20;
+.feedback.success {
+  background: #e8f8ee;
+  color: #087b35;
 }
 
-@keyframes shake{
-  0%,100%{transform:translateX(0)}
-  25%{transform:translateX(-6px)}
-  75%{transform:translateX(6px)}
+.feedback.failure {
+  background: #fff0f2;
+  color: #b00020;
 }
 
-@keyframes bump{
-  50%{transform:scale(1.17)}
+.next-btn {
+  display: none;
+  width: 100%;
+  border: 0;
+  border-radius: 13px;
+  background: var(--red);
+  color: white;
+  padding: 17px;
+  font-size: 15px;
+  font-weight: 900;
+  margin-top: 17px;
+  cursor: pointer;
 }
 
-.flame.bump{animation:bump .3s}
+.next-btn.show {
+  display: block;
+}
 
+.next-btn:active {
+  background: var(--dark-red);
+}
+
+.reward-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff5f6;
+  border: 1px solid #ffe1e6;
+  padding: 15px;
+  border-radius: 14px;
+  margin-top: 23px;
+}
+
+.reward-label {
+  font-size: 12px;
+  color: #777;
+}
+
+.reward-value {
+  font-size: 17px;
+  color: var(--red);
+  font-weight: 900;
+  margin-top: 4px;
+}
+
+.reward-icon {
+  font-size: 25px;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 11px;
+  color: #999;
+  margin-top: 22px;
+}
+
+.completion {
+  display: none;
+  padding: 45px 23px;
+  text-align: center;
+}
+
+.completion.show {
+  display: block;
+}
+
+.completion-icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.completion h1 {
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.completion p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.final-score {
+  background: #fff5f6;
+  border: 1px solid #ffe1e6;
+  border-radius: 17px;
+  padding: 20px;
+  margin: 24px 0;
+}
+
+.final-score strong {
+  display: block;
+  font-size: 31px;
+  color: var(--red);
+  margin-top: 6px;
+}
+
+.close-btn {
+  width: 100%;
+  background: var(--black);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.confetti {
+  position: fixed;
+  top: -15px;
+  width: 9px;
+  height: 12px;
+  z-index: 1000;
+  pointer-events: none;
+  animation: fall 2.5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:360px) {
+  .content { padding-left: 14px; padding-right: 14px; }
+  .option { font-size: 12px; }
+}
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<header>
-  <div class="logo">AD<span>PULSE</span></div>
-  <div class="subtitle">BRAND SPOTTER TASK</div>
-</header>
+  <header class="header">
+    <div class="header-row">
+      <div>
+        <div class="brand">Ad<span>Pulse</span></div>
+        <div class="header-subtitle">Turn your watch time to pay</div>
+      </div>
+      <div class="flames">🔥 <span id="flames">0</span> Flames</div>
+    </div>
+  </header>
 
-<main>
-  <div class="card" id="app"></div>
-</main>
+  <main class="content" id="quizScreen">
 
-<footer>
-  ADPULSE • DAILY BRAND RECOGNITION TASK
-</footer>
+    <div class="topline">
+      <span id="taskNumber">TASK 1 OF 10</span>
+      <span id="progressText">0% COMPLETED</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="question-heading">
+      <h1>Spot the Brand</h1>
+      <p>Look carefully at the logo and select the correct brand.</p>
+    </div>
+
+    <div class="image-card">
+      <div class="image-loading" id="imageLoading">Loading brand image...</div>
+      <img id="brandImage" alt="Brand logo">
+      <div class="image-error" id="imageError">
+        <strong>Image unavailable</strong>
+        <span>Trying another image source...</span>
+      </div>
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="next-btn" id="nextBtn" onclick="nextTask()">
+      NEXT TASK →
+    </button>
+
+    <div class="reward-card">
+      <div>
+        <div class="reward-label">REWARD PER CORRECT ANSWER</div>
+        <div class="reward-value">+50 Flames</div>
+      </div>
+      <div class="reward-icon">🔥</div>
+    </div>
+
+    <div class="footer-note">
+      Complete all 10 tasks to finish today's Brand Spotter challenge.
+    </div>
+
+  </main>
+
+  <section class="completion" id="completionScreen">
+    <div class="completion-icon">🏆</div>
+    <h1>Challenge Completed!</h1>
+    <p>You have completed today's AdPulse Brand Spotter challenge.</p>
+
+    <div class="final-score">
+      <div>Total Flames Earned</div>
+      <strong id="finalFlames">0 🔥</strong>
+      <div id="finalCorrect">10 out of 10 correct</div>
+    </div>
+
+    <button class="close-btn" onclick="closePage()">CLOSE CHALLENGE</button>
+  </section>
+
+</div>
 
 <script>
-
-/* ================= SETTINGS ================= */
-
-const NO_MORE = "No more tasks for today";
-
-const TOTAL_TASKS = 10;
-const REWARD = 50;
-const RESET_TIME = 24 * 60 * 60 * 1000;
-
-const STORAGE_KEY = "adpulse_image_brandspotter_v1";
-const START_KEY = "adpulse_image_brandspotter_start_v1";
-
-const app = document.getElementById("app");
-
-/* ================= TEN REAL IMAGE TASKS ================= */
-
-/*
-  These are real brand campaign/product photographs.
-  The images are loaded from their original image sources.
-*/
+/* =========================================
+   BRAND IMAGE SOURCES
+   Primary: Simple Icons CDN
+   Backup: jsDelivr Simple Icons package
+========================================= */
 
 const TASKS = [
-
-{
-  brand:"MassMutual",
-  wrong:["Prudential","MetLife","AIG"],
-  image:"https://s3.consumersadvocate.org/prd/image/image/30074/large_5d96a520-8e55-41de-879b-d4b090e1e35b.webp"
-},
-
-{
-  brand:"Spotify",
-  wrong:["Apple Music","YouTube Music","Deezer"],
-  image:"https://images.squarespace-cdn.com/content/v1/63cf11b5b32bc204abcfda46/f32e565a-be01-42a8-a0eb-b651b3724cca/Spotify%2BAd%2BStudio%2B%282%29.jpg?format=2500w"
-},
-
-{
-  brand:"HSBC",
-  wrong:["Citibank","Standard Chartered","Barclays"],
-  image:"https://marketingmagazine.com.my/wp-content/uploads/2022/08/hsbc-futureverse-wundermann-thompson-meta-ad-lib-marketing-asia.jpeg"
-},
-
-{
-  brand:"CeraVe",
-  wrong:["Cetaphil","Neutrogena","La Roche-Posay"],
-  image:"https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/beddf9132713379.61aee019e2250.png"
-},
-
-{
-  brand:"Gogoro",
-  wrong:["NIU","Vespa","Segway"],
-  image:"https://promotion.gogoro.com/storage/202309/652dslbgrmhdx80d2685ny6h9i2m"
-},
-
-{
-  brand:"Uber",
-  wrong:["Bolt","Lyft","Grab"],
-  image:"https://images.squarespace-cdn.com/content/v1/52593244e4b0e9bbe4c579d5/1460909564641-23G8BOGXYXJXEET50VGN/image-asset.jpeg"
-},
-
-{
-  brand:"RHB Bank",
-  wrong:["Maybank","CIMB","Public Bank"],
-  image:"https://www.campaignasia.com/media/mediafields/ArticleImage/acf5a371.png"
-},
-
-{
-  brand:"KFC",
-  wrong:["Burger King","Popeyes","Wendy's"],
-  image:"https://mir-s3-cdn-cf.behance.net/project_modules/1400/d21cc2162769947.63dad068f2859.jpg"
-},
-
-{
-  brand:"Volvo",
-  wrong:["Audi","Mercedes-Benz","Lexus"],
-  image:"https://images.squarespace-cdn.com/content/v1/5d1f30411f7682000138f159/1597659003235-A56ZVP00ENTMJZWUUR04/Swedish%2Bphotographer%2BPatrik%2BJohall%2Band%2Bhis%2Bcampaign%2Bfor%2Bthe%2BVolvo%2BXC90"
-},
-
-{
-  brand:"The North Face",
-  wrong:["Patagonia","Columbia","Arc'teryx"],
-  image:"https://images.squarespace-cdn.com/content/v1/56d6b9a460b5e916f58010d9/1643831424103-5NA7CB0A9VNUCJ52WFZX/EE2019-11-22_002%2Bcopy.jpg"
-}
-
+  {
+    brand: "Adidas",
+    slug: "adidas",
+    options: ["Nike", "Puma", "Adidas", "Reebok"]
+  },
+  {
+    brand: "Airbnb",
+    slug: "airbnb",
+    options: ["Booking.com", "Airbnb", "Expedia", "Tripadvisor"]
+  },
+  {
+    brand: "Amazon",
+    slug: "amazon",
+    options: ["eBay", "AliExpress", "Walmart", "Amazon"]
+  },
+  {
+    brand: "Netflix",
+    slug: "netflix",
+    options: ["Disney+", "HBO Max", "Netflix", "Prime Video"]
+  },
+  {
+    brand: "Shell",
+    slug: "shell",
+    options: ["ExxonMobil", "TotalEnergies", "Shell", "Chevron"]
+  },
+  {
+    brand: "Starbucks",
+    slug: "starbucks",
+    options: ["Costa Coffee", "Dunkin'", "Tim Hortons", "Starbucks"]
+  },
+  {
+    brand: "FedEx",
+    slug: "fedex",
+    options: ["DHL", "UPS", "FedEx", "Aramex"]
+  },
+  {
+    brand: "Ferrari",
+    slug: "ferrari",
+    options: ["Lamborghini", "Porsche", "Maserati", "Ferrari"]
+  },
+  {
+    brand: "Figma",
+    slug: "figma",
+    options: ["Canva", "Sketch", "Figma", "Adobe XD"]
+  },
+  {
+    brand: "American Express",
+    slug: "americanexpress",
+    options: ["Visa", "Mastercard", "Discover", "American Express"]
+  }
 ];
 
-/* ================= STATE ================= */
+const DAILY_KEY = "brandspotter_images_round1_" +
+  new Date().toISOString().slice(0,10);
 
-let idx = 0;
-let finishing = false;
+let currentTask = 0;
+let flames = 0;
+let correctAnswers = 0;
+let answered = false;
+let imageSourceIndex = 0;
 
-function readStorage(){
+/* =========================================
+   IMAGE LOADING WITH AUTOMATIC FALLBACK
+========================================= */
 
-  try{
-
-    const started = Number(localStorage.getItem(START_KEY));
-    const saved = Number(localStorage.getItem(STORAGE_KEY));
-
-    if(!started || !Number.isFinite(started)){
-      idx = 0;
-      localStorage.setItem(START_KEY,String(Date.now()));
-      localStorage.setItem(STORAGE_KEY,"0");
-      return;
-    }
-
-    if(Date.now()-started >= RESET_TIME){
-
-      idx=0;
-
-      localStorage.setItem(START_KEY,String(Date.now()));
-      localStorage.setItem(STORAGE_KEY,"0");
-
-      return;
-    }
-
-    idx = Math.max(0,Math.min(TOTAL_TASKS,
-      Number.isFinite(saved)?saved:0));
-
-  }catch(e){
-
-    idx=0;
-  }
-}
-
-function save(){
-
-  try{
-    localStorage.setItem(STORAGE_KEY,String(idx));
-  }catch(e){}
-}
-
-const flames=()=>idx*REWARD;
-
-function shuffle(a){
-
-  return a
-    .map(v=>[Math.random(),v])
-    .sort((x,y)=>x[0]-y[0])
-    .map(p=>p[1]);
-}
-
-/* ================= CONFETTI ================= */
-
-function confetti(){
-
-  const c=document.createElement("canvas");
-  c.className="confetti";
-  c.width=innerWidth;
-  c.height=innerHeight;
-
-  document.body.appendChild(c);
-
-  const g=c.getContext("2d");
-
-  const colors=[
-    "#d90429","#ffffff","#ffb703",
-    "#16a34a","#3b82f6","#f472b6"
-  ];
-
-  const particles=Array.from({length:120},()=>({
-    x:c.width/2,
-    y:c.height*.35,
-    vx:(Math.random()-.5)*17,
-    vy:-Math.random()*15-4,
-    s:Math.random()*8+4,
-    r:Math.random()*6,
-    vr:(Math.random()-.5)*.4,
-    col:colors[Math.floor(Math.random()*colors.length)]
-  }));
-
-  const start=performance.now();
-
-  (function frame(now){
-
-    const elapsed=now-start;
-
-    g.clearRect(0,0,c.width,c.height);
-
-    particles.forEach(p=>{
-
-      p.vy+=.32;
-      p.x+=p.vx;
-      p.y+=p.vy;
-      p.r+=p.vr;
-
-      g.save();
-      g.translate(p.x,p.y);
-      g.rotate(p.r);
-
-      g.globalAlpha=Math.max(0,1-elapsed/2500);
-      g.fillStyle=p.col;
-      g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
-
-      g.restore();
-    });
-
-    if(elapsed<2500){
-      requestAnimationFrame(frame);
-    }else{
-      c.remove();
-    }
-
-  })(start);
-}
-
-/* ================= SOUND ================= */
-
-function completionJingle(){
-
-  try{
-
-    const AC=window.AudioContext||window.webkitAudioContext;
-    const ac=new AC();
-
-    const notes=[
-      [523.25,.18],
-      [659.25,.18],
-      [783.99,.18],
-      [1046.5,.45]
-    ];
-
-    notes.forEach((n,i)=>{
-
-      const o=ac.createOscillator();
-      const g=ac.createGain();
-
-      o.type="sine";
-      o.frequency.value=n[0];
-
-      g.gain.setValueAtTime(.001,ac.currentTime+i*.2);
-      g.gain.exponentialRampToValueAtTime(.13,ac.currentTime+i*.2+.04);
-      g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.2+n[1]);
-
-      o.connect(g);
-      g.connect(ac.destination);
-
-      o.start(ac.currentTime+i*.2);
-      o.stop(ac.currentTime+i*.2+n[1]);
-    });
-
-    setTimeout(()=>ac.close(),1600);
-
-  }catch(e){}
-}
-
-function wrongVibration(){
-
-  try{
-    if(navigator.vibrate){
-      navigator.vibrate([100,50,100]);
-    }
-  }catch(e){}
-}
-
-/* ================= 24 HOUR COUNTDOWN ================= */
-
-function getRemaining(){
-
-  const started=Number(localStorage.getItem(START_KEY))||Date.now();
-
-  return Math.max(0,RESET_TIME-(Date.now()-started));
-}
-
-function formatTime(ms){
-
-  const total=Math.floor(ms/1000);
-
-  const hours=Math.floor(total/3600);
-  const minutes=Math.floor((total%3600)/60);
-  const seconds=total%60;
-
+function getImageSources(slug) {
   return [
-    String(hours).padStart(2,"0"),
-    String(minutes).padStart(2,"0"),
-    String(seconds).padStart(2,"0")
-  ].join(":");
+    "https://cdn.simpleicons.org/" + slug,
+    "https://cdn.jsdelivr.net/npm/simple-icons@v15.15.0/icons/" + slug + ".svg",
+    "https://unpkg.com/simple-icons@v15.15.0/icons/" + slug + ".svg"
+  ];
 }
 
-/* ================= COMPLETION SCREEN ================= */
+function loadBrandImage(slug) {
+  const img = document.getElementById("brandImage");
+  const loading = document.getElementById("imageLoading");
+  const error = document.getElementById("imageError");
 
-function finishTasks(){
+  const sources = getImageSources(slug);
+  imageSourceIndex = 0;
 
-  if(finishing)return;
+  img.classList.remove("loaded");
+  loading.classList.remove("hidden");
+  error.classList.remove("visible");
 
-  finishing=true;
+  img.onload = function() {
+    img.classList.add("loaded");
+    loading.classList.add("hidden");
+    error.classList.remove("visible");
+  };
 
-  confetti();
-  completionJingle();
+  img.onerror = function() {
+    imageSourceIndex++;
 
-  app.innerHTML=`
-    <div class="done">
-
-      <div class="trophy">🏆</div>
-
-      <h2>REWARD ACCOMPLISHED!</h2>
-
-      <p>
-        Excellent work! You have successfully
-        completed all your Brand Spotter tasks.
-      </p>
-
-      <div class="final-flame">
-        <strong>🔥 ${flames()}</strong>
-        <small>Total Flames Earned</small>
-      </div>
-
-      <h3 style="color:#d90429;font-size:20px">
-        ${NO_MORE}
-      </h3>
-
-      <p>
-        You have completed all 10 available
-        Brand Spotter questions.
-      </p>
-
-      <div class="reward">
-        <small>Next round available in</small>
-        <strong id="countdown">24:00:00</strong>
-      </div>
-
-      <button class="close-btn" id="closePage">
-        CLOSE PAGE & CHECK BALANCE
-      </button>
-
-      <p class="done-note">
-        Return to AdPulse and check your wallet balance.
-      </p>
-
-    </div>
-  `;
-
-  const countdown=document.getElementById("countdown");
-
-  function updateCountdown(){
-
-    const remaining=getRemaining();
-
-    if(countdown){
-      countdown.textContent=formatTime(remaining);
+    if (imageSourceIndex < sources.length) {
+      img.src = sources[imageSourceIndex];
+    } else {
+      loading.classList.add("hidden");
+      error.classList.add("visible");
     }
+  };
 
-    if(remaining<=0){
-      location.reload();
-    }
+  img.src = sources[0];
+}
+
+/* =========================================
+   QUIZ LOGIC
+========================================= */
+
+function shuffle(array) {
+  const copy = [...array];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
 
-  updateCountdown();
-
-  const timer=setInterval(()=>{
-
-    updateCountdown();
-
-    if(getRemaining()<=0){
-      clearInterval(timer);
-    }
-
-  },1000);
-
-  document.getElementById("closePage").onclick=()=>{
-
-    window.close();
-
-    setTimeout(()=>{
-      const b=document.getElementById("closePage");
-
-      if(b){
-        b.textContent="YOU CAN NOW CLOSE THIS PAGE";
-      }
-    },300);
-  };
+  return copy;
 }
 
-/* ================= RENDER TASKS ================= */
-
-function render(){
-
-  finishing=false;
-
-  if(idx>=TOTAL_TASKS){
-    finishTasks();
+function renderTask() {
+  if (currentTask >= TASKS.length) {
+    finishChallenge();
     return;
   }
 
-  const task=TASKS[idx];
+  answered = false;
 
-  app.innerHTML=`
+  const task = TASKS[currentTask];
 
-    <div class="top">
-      <span>Question ${idx+1} of ${TOTAL_TASKS}</span>
-      <span class="flame" id="flame">🔥 ${flames()}</span>
-    </div>
+  document.getElementById("taskNumber").textContent =
+    "TASK " + (currentTask + 1) + " OF " + TASKS.length;
 
-    <div class="reward">
-      <small>Correct answer reward</small>
-      <strong>+50 🔥</strong>
-    </div>
+  const percent = Math.round((currentTask / TASKS.length) * 100);
 
-    <div class="bar">
-      <div style="width:${idx/TOTAL_TASKS*100}%"></div>
-    </div>
+  document.getElementById("progressText").textContent =
+    percent + "% COMPLETED";
 
-    <div class="image-title">
-      IMAGE TASK ${idx+1}
-    </div>
+  document.getElementById("progressFill").style.width =
+    percent + "%";
 
-    <div class="image-frame">
-      <img
-        src="${task.image}"
-        alt="Brand identification challenge ${idx+1}"
-        draggable="false"
-        loading="eager"
-        referrerpolicy="no-referrer"
-        onerror="this.style.display='none';this.parentElement.style.background='#f3f3f3';this.parentElement.insertAdjacentHTML('beforeend','<div style=&quot;display:flex;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;color:#777;font-size:13px&quot;>Image unavailable. Please try again later.</div>')"
-      >
-      <div class="image-label">IDENTIFY THIS BRAND</div>
-    </div>
+  document.getElementById("feedback").className = "feedback";
+  document.getElementById("feedback").textContent = "";
 
-    <h2 class="question">
-      Which brand is represented in this image?
-    </h2>
+  document.getElementById("nextBtn").classList.remove("show");
 
-    <div id="opts"></div>
+  loadBrandImage(task.slug);
 
-    <div class="feedback" id="feedback"></div>
-  `;
+  const optionsContainer = document.getElementById("options");
+  optionsContainer.innerHTML = "";
 
-  const optionsBox=document.getElementById("opts");
+  shuffle(task.options).forEach(option => {
+    const button = document.createElement("button");
 
-  shuffle([task.brand,...task.wrong]).forEach(option=>{
+    button.className = "option";
+    button.textContent = option;
 
-    const button=document.createElement("button");
+    button.onclick = () => selectAnswer(option, button);
 
-    button.className="opt";
-    button.textContent=option;
-
-    button.onclick=()=>pick(button,option===task.brand);
-
-    optionsBox.appendChild(button);
+    optionsContainer.appendChild(button);
   });
+
+  updateFlames();
 }
 
-/* ================= ANSWER SYSTEM ================= */
+function selectAnswer(selected, button) {
+  if (answered) return;
 
-function pick(button,correct){
+  const task = TASKS[currentTask];
+  const feedback = document.getElementById("feedback");
 
-  if(button.disabled)return;
+  if (selected === task.brand) {
+    answered = true;
+    flames += 50;
+    correctAnswers++;
 
-  const feedback=document.getElementById("feedback");
+    button.classList.add("correct");
 
-  if(correct){
+    document.querySelectorAll(".option").forEach(option => {
+      option.disabled = true;
 
-    document.querySelectorAll(".opt").forEach(b=>{
-      b.disabled=true;
+      if (option.textContent === task.brand) {
+        option.classList.add("correct");
+      }
     });
 
-    button.classList.add("good");
+    feedback.className = "feedback show success";
+    feedback.textContent =
+      "Correct! You identified " + task.brand +
+      ". You earned 50 Flames. 🔥";
 
-    feedback.textContent="✓ CORRECT! +50 🔥";
+    document.getElementById("nextBtn").classList.add("show");
 
-    const flame=document.getElementById("flame");
-
-    if(flame){
-
-      flame.textContent="🔥 "+(flames()+REWARD);
-      flame.classList.add("bump");
-    }
-
+    playSuccessSound();
     confetti();
+    saveProgress();
+    updateFlames();
 
-    setTimeout(()=>{
+  } else {
+    button.classList.add("wrong");
+    button.disabled = true;
 
-      idx++;
+    feedback.className = "feedback show failure";
+    feedback.textContent =
+      "Not quite right. Try another option.";
 
-      save();
-
-      render();
-
-    },1300);
-
-  }else{
-
-    button.classList.add("bad");
-    button.disabled=true;
-
-    wrongVibration();
-
-    feedback.textContent="✕ Incorrect! Try another answer.";
+    if (navigator.vibrate) {
+      navigator.vibrate(180);
+    }
   }
 }
 
-/* ================= START ================= */
+function nextTask() {
+  if (!answered) return;
 
-readStorage();
-render();
+  currentTask++;
+  saveProgress();
+  renderTask();
+}
 
+/* =========================================
+   REWARDS AND PROGRESS
+========================================= */
+
+function updateFlames() {
+  document.getElementById("flames").textContent = flames;
+}
+
+function saveProgress() {
+  const progress = {
+    currentTask,
+    flames,
+    correctAnswers,
+    completed: currentTask >= TASKS.length
+  };
+
+  try {
+    localStorage.setItem(DAILY_KEY, JSON.stringify(progress));
+  } catch (e) {
+    console.warn("Progress could not be saved.");
+  }
+}
+
+function restoreProgress() {
+  try {
+    const saved = localStorage.getItem(DAILY_KEY);
+
+    if (!saved) return false;
+
+    const data = JSON.parse(saved);
+
+    if (data.completed) {
+      currentTask = TASKS.length;
+      flames = data.flames || 0;
+      correctAnswers = data.correctAnswers || 0;
+      updateFlames();
+      finishChallenge();
+      return true;
+    }
+
+  } catch (e) {
+    console.warn("Could not restore progress.");
+  }
+
+  return false;
+}
+
+/* =========================================
+   COMPLETION SCREEN
+========================================= */
+
+function finishChallenge() {
+  document.getElementById("quizScreen").style.display = "none";
+
+  const screen = document.getElementById("completionScreen");
+  screen.classList.add("show");
+
+  document.getElementById("finalFlames").textContent =
+    flames + " 🔥";
+
+  document.getElementById("finalCorrect").textContent =
+    correctAnswers + " out of " + TASKS.length + " correct";
+
+  document.getElementById("progressFill").style.width = "100%";
+
+  saveProgress();
+  playCompletionSound();
+  confetti();
+}
+
+/* =========================================
+   SOUND EFFECTS
+========================================= */
+
+function playSuccessSound() {
+  try {
+    const audio = new AudioContext();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(600, audio.currentTime);
+    oscillator.frequency.setValueAtTime(850, audio.currentTime + .12);
+
+    gain.gain.setValueAtTime(.12, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      .001, audio.currentTime + .35
+    );
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + .35);
+  } catch (e) {}
+}
+
+function playCompletionSound() {
+  try {
+    const audio = new AudioContext();
+
+    [523, 659, 784, 1046].forEach((frequency, index) => {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+
+      oscillator.frequency.value = frequency;
+      oscillator.type = "sine";
+
+      const start = audio.currentTime + index * .16;
+
+      gain.gain.setValueAtTime(.12, start);
+      gain.gain.exponentialRampToValueAtTime(.001, start + .35);
+
+      oscillator.start(start);
+      oscillator.stop(start + .35);
+    });
+  } catch (e) {}
+}
+
+/* =========================================
+   CONFETTI
+========================================= */
+
+function confetti() {
+  for (let i = 0; i < 65; i++) {
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background =
+      ["#d90429", "#ffcc00", "#159947", "#2585ff", "#ff70a6"][
+        Math.floor(Math.random() * 5)
+      ];
+
+    piece.style.animationDuration =
+      (1.5 + Math.random() * 2) + "s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 4000);
+  }
+}
+
+/* =========================================
+   CLOSE
+========================================= */
+
+function closePage() {
+  window.close();
+
+  setTimeout(() => {
+    document.body.innerHTML =
+      "<div style='padding:40px;text-align:center;font-family:Arial'>" +
+      "<h2>Challenge completed</h2>" +
+      "<p>You can now return to AdPulse.</p></div>";
+  }, 200);
+}
+
+/* =========================================
+   START
+========================================= */
+
+if (!restoreProgress()) {
+  renderTask();
+}
 </script>
+
 </body>
 </html>
