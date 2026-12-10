@@ -166,6 +166,7 @@ body {
   color: #999;
   font-size: 12px;
   background: #fafafa;
+  z-index: 2;
 }
 
 .image-loading.hidden {
@@ -184,6 +185,7 @@ body {
   text-align: center;
   color: #777;
   font-size: 13px;
+  z-index: 3;
 }
 
 .image-error.visible {
@@ -426,7 +428,7 @@ body {
       <img id="brandImage" alt="Brand logo">
       <div class="image-error" id="imageError">
         <strong>Image unavailable</strong>
-        <span>Trying another image source...</span>
+        <span>All available image sources failed to load.</span>
       </div>
     </div>
 
@@ -470,61 +472,70 @@ body {
 
 <script>
 /* =========================================
-   BRAND IMAGE SOURCES
-   Primary: Simple Icons CDN
-   Backup: jsDelivr Simple Icons package
+   BRAND SPOTTER TASKS
+   10 COMPLETELY NEW BRANDS
 ========================================= */
 
 const TASKS = [
   {
-    brand: "Adidas",
-    slug: "adidas",
-    options: ["Nike", "Puma", "Adidas", "Reebok"]
+    brand: "Nike",
+    slug: "nike",
+    domain: "nike.com",
+    options: ["Puma", "Nike", "Reebok", "Adidas"]
   },
   {
-    brand: "Airbnb",
-    slug: "airbnb",
-    options: ["Booking.com", "Airbnb", "Expedia", "Tripadvisor"]
+    brand: "Coca-Cola",
+    slug: "cocacola",
+    domain: "coca-cola.com",
+    options: ["Pepsi", "Sprite", "Coca-Cola", "Fanta"]
   },
   {
-    brand: "Amazon",
-    slug: "amazon",
-    options: ["eBay", "AliExpress", "Walmart", "Amazon"]
+    brand: "McDonald's",
+    slug: "mcdonalds",
+    domain: "mcdonalds.com",
+    options: ["Burger King", "KFC", "McDonald's", "Domino's"]
   },
   {
-    brand: "Netflix",
-    slug: "netflix",
-    options: ["Disney+", "HBO Max", "Netflix", "Prime Video"]
+    brand: "Google",
+    slug: "google",
+    domain: "google.com",
+    options: ["Yahoo", "Google", "Bing", "DuckDuckGo"]
   },
   {
-    brand: "Shell",
-    slug: "shell",
-    options: ["ExxonMobil", "TotalEnergies", "Shell", "Chevron"]
+    brand: "Microsoft",
+    slug: "microsoft",
+    domain: "microsoft.com",
+    options: ["Apple", "Microsoft", "IBM", "Intel"]
   },
   {
-    brand: "Starbucks",
-    slug: "starbucks",
-    options: ["Costa Coffee", "Dunkin'", "Tim Hortons", "Starbucks"]
+    brand: "Spotify",
+    slug: "spotify",
+    domain: "spotify.com",
+    options: ["SoundCloud", "Spotify", "Deezer", "Tidal"]
   },
   {
-    brand: "FedEx",
-    slug: "fedex",
-    options: ["DHL", "UPS", "FedEx", "Aramex"]
+    brand: "YouTube",
+    slug: "youtube",
+    domain: "youtube.com",
+    options: ["TikTok", "Vimeo", "YouTube", "Twitch"]
   },
   {
-    brand: "Ferrari",
-    slug: "ferrari",
-    options: ["Lamborghini", "Porsche", "Maserati", "Ferrari"]
+    brand: "Samsung",
+    slug: "samsung",
+    domain: "samsung.com",
+    options: ["Sony", "Samsung", "LG", "Huawei"]
   },
   {
-    brand: "Figma",
-    slug: "figma",
-    options: ["Canva", "Sketch", "Figma", "Adobe XD"]
+    brand: "Tesla",
+    slug: "tesla",
+    domain: "tesla.com",
+    options: ["BMW", "Mercedes-Benz", "Tesla", "Toyota"]
   },
   {
-    brand: "American Express",
-    slug: "americanexpress",
-    options: ["Visa", "Mastercard", "Discover", "American Express"]
+    brand: "PlayStation",
+    slug: "playstation",
+    domain: "playstation.com",
+    options: ["Xbox", "Nintendo", "PlayStation", "Steam"]
   }
 ];
 
@@ -536,30 +547,52 @@ let flames = 0;
 let correctAnswers = 0;
 let answered = false;
 let imageSourceIndex = 0;
+let activeImageSources = [];
+
+/* =========================================
+   MULTIPLE IMAGE SOURCES
+   Each brand has automatic backup sources.
+========================================= */
+
+function getImageSources(task) {
+  const slug = task.slug;
+  const domain = task.domain;
+
+  return [
+    "https://cdn.simpleicons.org/" + slug,
+
+    "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/" +
+      slug + ".svg",
+
+    "https://unpkg.com/simple-icons@15.15.0/icons/" +
+      slug + ".svg",
+
+    "https://www.google.com/s2/favicons?domain=" +
+      encodeURIComponent(domain) + "&sz=256"
+  ];
+}
 
 /* =========================================
    IMAGE LOADING WITH AUTOMATIC FALLBACK
 ========================================= */
 
-function getImageSources(slug) {
-  return [
-    "https://cdn.simpleicons.org/" + slug,
-    "https://cdn.jsdelivr.net/npm/simple-icons@v15.15.0/icons/" + slug + ".svg",
-    "https://unpkg.com/simple-icons@v15.15.0/icons/" + slug + ".svg"
-  ];
-}
-
-function loadBrandImage(slug) {
+function loadBrandImage(task) {
   const img = document.getElementById("brandImage");
   const loading = document.getElementById("imageLoading");
   const error = document.getElementById("imageError");
 
-  const sources = getImageSources(slug);
+  activeImageSources = getImageSources(task);
   imageSourceIndex = 0;
+
+  img.onload = null;
+  img.onerror = null;
+  img.removeAttribute("src");
 
   img.classList.remove("loaded");
   loading.classList.remove("hidden");
   error.classList.remove("visible");
+
+  loading.textContent = "Loading " + task.brand + " logo...";
 
   img.onload = function() {
     img.classList.add("loaded");
@@ -569,16 +602,19 @@ function loadBrandImage(slug) {
 
   img.onerror = function() {
     imageSourceIndex++;
+    tryNextImageSource();
+  };
 
-    if (imageSourceIndex < sources.length) {
-      img.src = sources[imageSourceIndex];
+  tryNextImageSource();
+
+  function tryNextImageSource() {
+    if (imageSourceIndex < activeImageSources.length) {
+      img.src = activeImageSources[imageSourceIndex];
     } else {
       loading.classList.add("hidden");
       error.classList.add("visible");
     }
-  };
-
-  img.src = sources[0];
+  }
 }
 
 /* =========================================
@@ -622,7 +658,7 @@ function renderTask() {
 
   document.getElementById("nextBtn").classList.remove("show");
 
-  loadBrandImage(task.slug);
+  loadBrandImage(task);
 
   const optionsContainer = document.getElementById("options");
   optionsContainer.innerHTML = "";
