@@ -472,74 +472,74 @@ body {
 
 <script>
 /* =========================================
-   BRAND SPOTTER TASKS
-   10 COMPLETELY NEW BRANDS
+   BRAND SPOTTER ROUND 3
+   10 COMPLETELY DIFFERENT BRANDS
 ========================================= */
 
 const TASKS = [
   {
-    brand: "Nike",
-    slug: "nike",
-    domain: "nike.com",
-    options: ["Puma", "Nike", "Reebok", "Adidas"]
+    brand: "Starbucks",
+    slug: "starbucks",
+    domain: "starbucks.com",
+    options: ["Costa Coffee", "Starbucks", "Dunkin'", "Tim Hortons"]
   },
   {
-    brand: "Coca-Cola",
-    slug: "cocacola",
-    domain: "coca-cola.com",
-    options: ["Pepsi", "Sprite", "Coca-Cola", "Fanta"]
+    brand: "TikTok",
+    slug: "tiktok",
+    domain: "tiktok.com",
+    options: ["Instagram", "Snapchat", "TikTok", "Pinterest"]
   },
   {
-    brand: "McDonald's",
-    slug: "mcdonalds",
-    domain: "mcdonalds.com",
-    options: ["Burger King", "KFC", "McDonald's", "Domino's"]
+    brand: "LinkedIn",
+    slug: "linkedin",
+    domain: "linkedin.com",
+    options: ["Facebook", "LinkedIn", "X", "Reddit"]
   },
   {
-    brand: "Google",
-    slug: "google",
-    domain: "google.com",
-    options: ["Yahoo", "Google", "Bing", "DuckDuckGo"]
+    brand: "PayPal",
+    slug: "paypal",
+    domain: "paypal.com",
+    options: ["PayPal", "Stripe", "Wise", "Cash App"]
   },
   {
-    brand: "Microsoft",
-    slug: "microsoft",
-    domain: "microsoft.com",
-    options: ["Apple", "Microsoft", "IBM", "Intel"]
+    brand: "Mastercard",
+    slug: "mastercard",
+    domain: "mastercard.com",
+    options: ["Visa", "Discover", "Mastercard", "American Express"]
   },
   {
-    brand: "Spotify",
-    slug: "spotify",
-    domain: "spotify.com",
-    options: ["SoundCloud", "Spotify", "Deezer", "Tidal"]
+    brand: "Visa",
+    slug: "visa",
+    domain: "visa.com",
+    options: ["UnionPay", "Visa", "Mastercard", "JCB"]
   },
   {
-    brand: "YouTube",
-    slug: "youtube",
-    domain: "youtube.com",
-    options: ["TikTok", "Vimeo", "YouTube", "Twitch"]
+    brand: "Zoom",
+    slug: "zoom",
+    domain: "zoom.us",
+    options: ["Skype", "Google Meet", "Zoom", "Webex"]
   },
   {
-    brand: "Samsung",
-    slug: "samsung",
-    domain: "samsung.com",
-    options: ["Sony", "Samsung", "LG", "Huawei"]
+    brand: "Discord",
+    slug: "discord",
+    domain: "discord.com",
+    options: ["Telegram", "Discord", "Slack", "WhatsApp"]
   },
   {
-    brand: "Tesla",
-    slug: "tesla",
-    domain: "tesla.com",
-    options: ["BMW", "Mercedes-Benz", "Tesla", "Toyota"]
+    brand: "Roblox",
+    slug: "roblox",
+    domain: "roblox.com",
+    options: ["Minecraft", "Fortnite", "Roblox", "Among Us"]
   },
   {
-    brand: "PlayStation",
-    slug: "playstation",
-    domain: "playstation.com",
-    options: ["Xbox", "Nintendo", "PlayStation", "Steam"]
+    brand: "LEGO",
+    slug: "lego",
+    domain: "lego.com",
+    options: ["Playmobil", "LEGO", "Hasbro", "Mattel"]
   }
 ];
 
-const DAILY_KEY = "brandspotter_images_round1_" +
+const DAILY_KEY = "brandspotter_images_round3_" +
   new Date().toISOString().slice(0,10);
 
 let currentTask = 0;
@@ -548,10 +548,12 @@ let correctAnswers = 0;
 let answered = false;
 let imageSourceIndex = 0;
 let activeImageSources = [];
+let imageLoadToken = 0;
 
 /* =========================================
-   MULTIPLE IMAGE SOURCES
-   Each brand has automatic backup sources.
+   IMAGE SOURCES
+   Official brand icon + CDN backups +
+   official website favicon as final fallback.
 ========================================= */
 
 function getImageSources(task) {
@@ -581,6 +583,8 @@ function loadBrandImage(task) {
   const loading = document.getElementById("imageLoading");
   const error = document.getElementById("imageError");
 
+  const thisLoad = ++imageLoadToken;
+
   activeImageSources = getImageSources(task);
   imageSourceIndex = 0;
 
@@ -595,12 +599,16 @@ function loadBrandImage(task) {
   loading.textContent = "Loading " + task.brand + " logo...";
 
   img.onload = function() {
+    if (thisLoad !== imageLoadToken) return;
+
     img.classList.add("loaded");
     loading.classList.add("hidden");
     error.classList.remove("visible");
   };
 
   img.onerror = function() {
+    if (thisLoad !== imageLoadToken) return;
+
     imageSourceIndex++;
     tryNextImageSource();
   };
@@ -608,6 +616,8 @@ function loadBrandImage(task) {
   tryNextImageSource();
 
   function tryNextImageSource() {
+    if (thisLoad !== imageLoadToken) return;
+
     if (imageSourceIndex < activeImageSources.length) {
       img.src = activeImageSources[imageSourceIndex];
     } else {
